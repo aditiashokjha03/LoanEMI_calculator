@@ -1,0 +1,427 @@
+:host {
+  display: block;
+  width: 100%;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0f172a;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.emi-card {
+  --emi-bg: #ffffff;
+  --emi-surface: #f8fafc;
+  --emi-border: #e2e8f0;
+  --emi-border-strong: #cbd5e1;
+  --emi-text: #0f172a;
+  --emi-muted: #64748b;
+  --emi-principal: #0d9488;
+  --emi-principal-dark: #0f766e;
+  --emi-principal-soft: #f0fdfa;
+  --emi-interest: #d97706;
+  --emi-error: #be123c;
+  --emi-error-bg: #fff1f2;
+  --emi-error-border: #fda4af;
+
+  background: var(--emi-bg);
+  border: 1px solid var(--emi-border);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -12px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.emi-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid var(--emi-border);
+}
+
+.emi-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--emi-text);
+}
+
+.emi-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.85rem;
+  color: var(--emi-muted);
+}
+
+.emi-reset-btn {
+  appearance: none;
+  border: 1px solid var(--emi-border);
+  background: var(--emi-bg);
+  color: var(--emi-muted);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.emi-reset-btn:hover {
+  color: var(--emi-text);
+  border-color: var(--emi-border-strong);
+  background: var(--emi-surface);
+}
+
+.emi-reset-btn:focus-visible {
+  outline: 2px solid var(--emi-principal);
+  outline-offset: 2px;
+}
+
+.emi-body {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 660px) {
+  .emi-body {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.emi-inputs {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.emi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.emi-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.emi-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--emi-text);
+}
+
+.emi-unit-toggle {
+  display: inline-flex;
+  background: var(--emi-surface);
+  border: 1px solid var(--emi-border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.emi-unit-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--emi-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.emi-unit-btn:hover {
+  color: var(--emi-text);
+}
+
+.emi-unit-btn.is-active {
+  background: var(--emi-bg);
+  color: var(--emi-principal-dark);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.emi-unit-btn:focus-visible {
+  outline: 2px solid var(--emi-principal);
+  outline-offset: 1px;
+}
+
+.emi-input-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--emi-border-strong);
+  border-radius: 10px;
+  background: var(--emi-bg);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.emi-input-wrap:focus-within {
+  border-color: var(--emi-principal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+}
+
+.emi-input-wrap.has-error {
+  border-color: var(--emi-error);
+  background: var(--emi-error-bg);
+}
+
+.emi-input-wrap.has-error:focus-within {
+  box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.14);
+}
+
+.emi-affix {
+  padding: 0 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--emi-muted);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.emi-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--emi-text);
+  outline: none;
+}
+
+.emi-input.has-prefix {
+  padding-left: 0;
+}
+
+.emi-input.has-suffix {
+  padding-right: 0;
+}
+
+.emi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--emi-principal) 0%,
+    var(--emi-principal) var(--fill, 0%),
+    #e2e8f0 var(--fill, 0%),
+    #e2e8f0 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.emi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid var(--emi-principal);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  transition: transform 0.12s ease;
+}
+
+.emi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.emi-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid var(--emi-principal);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  transition: transform 0.12s ease;
+}
+
+.emi-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.2);
+}
+
+.emi-hint-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--emi-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.emi-error {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--emi-error);
+}
+
+.emi-summary {
+  background: var(--emi-surface);
+  border-top: 1px solid var(--emi-border);
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+@media (min-width: 660px) {
+  .emi-summary {
+    border-top: none;
+    border-left: 1px solid var(--emi-border);
+  }
+}
+
+.emi-hero {
+  background: var(--emi-principal-soft);
+  border: 1px solid rgba(13, 148, 136, 0.22);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+}
+
+.emi-hero.is-invalid {
+  background: var(--emi-error-bg);
+  border-color: var(--emi-error-border);
+}
+
+.emi-hero-label {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--emi-principal-dark);
+}
+
+.emi-hero.is-invalid .emi-hero-label {
+  color: var(--emi-error);
+}
+
+.emi-hero-value {
+  margin: 6px 0 2px;
+  font-size: clamp(1.65rem, 4vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--emi-text);
+  word-break: break-word;
+}
+
+.emi-hero-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--emi-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.emi-stats {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emi-stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--emi-border-strong);
+}
+
+.emi-stat-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.emi-stat-row dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--emi-muted);
+}
+
+.emi-stat-row dd {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--emi-text);
+  text-align: right;
+}
+
+.emi-stat-row.is-total dd {
+  font-size: 1.02rem;
+}
+
+.emi-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.emi-dot.is-principal {
+  background: var(--emi-principal);
+}
+
+.emi-dot.is-interest {
+  background: var(--emi-interest);
+}
+
+.emi-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.emi-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--emi-border);
+}
+
+.emi-bar-principal {
+  background: var(--emi-principal);
+  transition: width 0.2s ease;
+}
+
+.emi-bar-interest {
+  background: var(--emi-interest);
+  transition: width 0.2s ease;
+}
+
+.emi-bar-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--emi-muted);
+}

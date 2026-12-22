@@ -1,0 +1,27 @@
+{
+  "name": "loan-emi-calculator",
+  "version": "1.0.0",
+  "description": "Reusable React-based Loan EMI Calculator packaged as a <loan-emi-calculator> Web Component.",
+  "type": "module",
+  "main": "./dist/loan-emi-calculator.js",
+  "exports": {
+    ".": "./dist/loan-emi-calculator.js",
+    "./react": "./src/EmiCalculator.jsx",
+    "./emi": "./src/emi.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:wc": "vite build --mode wc",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.2.0"
+  }
+}
